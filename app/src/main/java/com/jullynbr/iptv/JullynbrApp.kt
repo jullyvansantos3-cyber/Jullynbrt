@@ -8,6 +8,7 @@ import coil.disk.DiskCache
 import coil.memory.MemoryCache
 
 class JullynbrApp : Application(), ImageLoaderFactory {
+
     override fun newImageLoader(): ImageLoader {
         return ImageLoader.Builder(this)
             .bitmapConfig(Bitmap.Config.RGB_565)
@@ -19,10 +20,11 @@ class JullynbrApp : Application(), ImageLoaderFactory {
             }
             .diskCache {
                 DiskCache.Builder()
-                    .directory(cacheDir.resolve("jullynbr_thumbs"))
-                    .maxSizeBytes(64L * 1024 * 1024)
+                    .directory(cacheDir.resolve("image_cache"))
+                    .maxSizeBytes(128L * 1024L * 1024L)
                     .build()
             }
             .build()
     }
 }
+
